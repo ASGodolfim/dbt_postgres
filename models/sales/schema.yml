@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: postgres_data
+    schema: public
+    tables:
+    - name: raw_orders
+    
+models:
+  - name: raw_orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+  - name: high_values_sales
+    columns:
+      - name: amount
+        tests:
+          - not_null
+  - name: orders_enriched
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
